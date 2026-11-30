@@ -1,0 +1,20 @@
+[
+  {
+    "id": "esem-2026-best-paper",
+    "date": "2026-10",
+    "title": "Best Paper Award at ESEM 2026",
+    "text": "Our paper “Out of Place in My Own Work: How Generative AI Displaces Software Engineers” received the Best Paper Award in the ESEM 2026 Technical Track.",
+    "link": "https://doi.org/10.4230/LIPIcs.ESEM.2026.9",
+    "link_text": "Read the paper",
+    "popup": true,
+    "popup_until": "2027-03-31"
+  },
+  {
+    "id": "pc-2027",
+    "date": "2026-11",
+    "title": "Program committees for 2027",
+    "text": "Serving on the program committees of the CHASE 2027 Research Track and the SANER 2027 RENE track.",
+    "link": "#committee",
+    "link_text": "Committees"
+  }
+]

@@ -1,0 +1,63 @@
+name: Update site
+
+on:
+  # Rebuild index.html whenever the data files or scripts change.
+  push:
+    branches: [main]
+    paths: ["data/**", "scripts/**"]
+  # Weekly check of ORCID + citation counts (Mondays 05:17 UTC).
+  schedule:
+    - cron: "17 5 * * 1"
+  # "Run workflow" button on the Actions tab.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-site
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Build index.html from data/
+        run: python3 scripts/build.py
+      - name: Commit if changed
+        run: |
+          if git diff --quiet; then echo "Nothing to commit"; exit 0; fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Rebuild index.html from data"
+          git push
+
+  sync:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Pull ORCID works and OpenAlex citations
+        env:
+          SYNC_MAILTO: ${{ vars.SYNC_MAILTO }}
+        run: python3 scripts/sync_orcid.py
+      - name: Build index.html
+        run: python3 scripts/build.py
+      - name: Open pull request with the changes
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: auto/orcid-sync
+          delete-branch: true
+          commit-message: "Update publications and citations from ORCID/OpenAlex"
+          title: "Site update: publications & citations"
+          body-path: sync_summary.md
+          add-paths: |
+            data/publications.json
+            index.html

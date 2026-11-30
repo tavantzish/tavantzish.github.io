@@ -1,0 +1,39 @@
+{
+  "organizing": [
+    {
+      "year": 2026,
+      "role": "Web & Publicity Chair",
+      "name": "1st International Workshop on Software Engineering for the GenAI Transformation (SEE-AIT ’26)",
+      "url": "https://seeait.github.io",
+      "url_label": "seeait.github.io"
+    }
+  ],
+  "program": [
+    {
+      "year": 2027,
+      "name": "Research Track, 20th IEEE/ACM International Conference on Cooperative and Human Aspects of Software Engineering (CHASE 2027)",
+      "url": "https://conf.researchr.org/track/chase-2027/chase-2027-papers"
+    },
+    {
+      "year": 2027,
+      "name": "Reproducibility Studies and Negative Results (RENE) track, IEEE International Conference on Software Analysis, Evolution and Reengineering (SANER 2027)",
+      "url": "https://conf.researchr.org/track/saner-2027/saner-2027-reproducibility-studies-and-negative-results-rene-track"
+    },
+    {
+      "year": 2027,
+      "name": "Early Research Achievements (ERA) track, 35th IEEE/ACM International Conference on Program Comprehension (ICPC 2027)"
+    },
+    {
+      "year": 2026,
+      "name": "1st International Workshop on Software Engineering for the GenAI Transformation (SEE-AIT ’26)"
+    },
+    {
+      "year": 2026,
+      "name": "2nd Workshop on Evaluation of Qualitative Aspects of Intelligent Software Assistants (EQUISA 2026)"
+    },
+    {
+      "year": 2026,
+      "name": "1st International Workshop on Trustworthy and Responsible aUtonomous SysTems (TRUST)"
+    }
+  ]
+}

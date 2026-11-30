@@ -1,0 +1,13 @@
+[
+  {
+    "year": 2026,
+    "title": "Best Paper Award",
+    "event": "Technical Track, 20th International Symposium on Empirical Software Engineering and Measurement (ESEM 2026)",
+    "paper": "Out of Place in My Own Work: How Generative AI Displaces Software Engineers",
+    "with": "S. Lambiase and D. Russo",
+    "links": {
+      "Paper": "https://doi.org/10.4230/LIPIcs.ESEM.2026.9",
+      "AAU record": "https://vbn.aau.dk/en/prizes/best-paper-award-esem-2026/"
+    }
+  }
+]
